@@ -1,0 +1,75 @@
+<html>
+    <head>
+        <script>
+            const phrases = `
+                everyone hated U
+                U were paralyzed
+                U committed a crime
+            `.split('\n').map(s => s.trim()).filter(s => s)
+
+            function shuffle(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+
+            window.addEventListener('load', () => {
+                const element = document.getElementById('phrase')
+                let idx = 0
+
+                function showNext() {
+                    if (idx === 0) shuffle(phrases)
+                    element.textContent = phrases[idx]
+                    element.classList.remove('moveTopToBottom')
+                    void element.offsetWidth
+                    element.classList.add('moveTopToBottom')
+                    idx = (idx + 1) % phrases.length
+                }
+
+                element.addEventListener('animationend', showNext)
+                showNext()
+            })
+        </script>
+        <style>
+            body {
+                margin: 0px;
+                width: 100%;
+                height: 100%;
+
+                display: grid;
+                grid-template-columns: 4fr 1fr;
+            }
+
+            #left {
+                display: flex;
+                align-items: center;
+                justify-self: center;
+                font-size: 3em;
+            }
+
+            #right {
+                display: flex;
+                justify-content: center;
+                font-size: 3em;
+            }
+
+            @keyframes moveTopToBottom {
+                0%   { transform: translateY(-20vh); }
+                100% { transform: translateY(120%);  }
+            }
+
+            .moveTopToBottom {
+                animation: moveTopToBottom 10s linear forwards;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="left">
+            I would still love U, even if
+        </div>
+        <div id="right">
+            <p id="phrase"></p>
+        </div>
+    </body>
+</html>
